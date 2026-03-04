@@ -1,0 +1,1282 @@
+/* ================================
+   SISTEM UKS - LUXURY BLUE-BLACK THEME
+   Premium, Professional & Modern
+   ================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    /* Blue-Black Color Palette */
+    --primary-dark: #0f172a;
+    --secondary-dark: #1e293b;
+    --card-dark: #1e293b;
+    --darker: #020617;
+    --sidebar-dark: #334155;
+    
+    /* Premium Blue Accents */
+    --blue-primary: #3b82f6;
+    --blue-secondary: #60a5fa;
+    --blue-light: #93c5fd;
+    --blue-dark: #1d4ed8;
+    --cyan-accent: #06b6d4;
+    
+    /* Premium Gradients */
+    --blue-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    --cyan-gradient: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    --dark-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --sidebar-gradient: linear-gradient(180deg, #4f46e5 0%, #3b82f6 100%);
+    
+    /* Status Colors */
+    --success-color: #10b981;
+    --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    --warning-color: #f59e0b;
+    --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    --danger-color: #ef4444;
+    --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    --info-color: #06b6d4;
+    --info-gradient: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    
+    /* Text Colors */
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    
+    /* Border & Shadows */
+    --border-color: rgba(59, 130, 246, 0.15);
+    --border-blue: rgba(59, 130, 246, 0.3);
+    
+    /* Premium Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.7);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.8);
+    --shadow-blue: 0 8px 32px rgba(59, 130, 246, 0.3);
+    --shadow-cyan: 0 8px 32px rgba(6, 182, 212, 0.3);
+    
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --radius-2xl: 28px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--primary-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Animated Background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+    z-index: -1;
+    animation: bgPulse 20s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
+}
+
+.wrapper {
+    min-height: calc(100vh - 80px);
+}
+
+/* ================================
+   NAVBAR - Professional Blue
+   ================================ */
+.navbar {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 1px rgba(59, 130, 246, 0.3);
+    padding: 1rem 0;
+    border: none;
+    border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: white !important;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.3s ease;
+    letter-spacing: -0.3px;
+}
+
+.navbar-brand:hover {
+    transform: translateY(-2px);
+    color: var(--blue-light) !important;
+}
+
+.navbar-brand i {
+    font-size: 1.6rem;
+    color: var(--blue-secondary);
+    filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.5));
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 600;
+    padding: 0.5rem 1rem !important;
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+    position: relative;
+    font-size: 0.9rem;
+}
+
+.nav-link:hover {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--blue-light) !important;
+    transform: translateY(-1px);
+}
+
+.nav-link i {
+    margin-right: 0.4rem;
+    color: var(--blue-secondary);
+}
+
+.dropdown-menu {
+    background: var(--card-dark) !important;
+    border: 1px solid var(--border-blue) !important;
+    box-shadow: var(--shadow-xl) !important;
+    border-radius: var(--radius-lg);
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    min-width: 200px;
+    z-index: 1050;
+}
+
+.dropdown-item {
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    color: var(--text-primary) !important;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    background: transparent !important;
+}
+
+.dropdown-item:hover {
+    background: rgba(59, 130, 246, 0.15) !important;
+    color: var(--blue-light) !important;
+    transform: translateX(5px);
+}
+
+.dropdown-item:focus,
+.dropdown-item:active {
+    background: rgba(59, 130, 246, 0.2) !important;
+    color: var(--blue-light) !important;
+}
+
+.dropdown-item i {
+    width: 20px;
+    margin-right: 0.6rem;
+    color: var(--blue-secondary);
+}
+
+.dropdown-divider {
+    border-color: var(--border-color);
+    margin: 0.5rem 0;
+}
+
+/* Dropdown show state */
+.dropdown-menu.show {
+    display: block !important;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Fix untuk dropdown di navbar */
+.navbar .dropdown-menu {
+    background: var(--card-dark) !important;
+    border: 1px solid var(--border-blue) !important;
+}
+
+.navbar .dropdown-item {
+    color: var(--text-primary) !important;
+}
+
+.navbar .dropdown-item:hover {
+    background: rgba(59, 130, 246, 0.15) !important;
+    color: var(--blue-light) !important;
+}
+
+/* ================================
+   CARDS - Professional Blue-Black
+   ================================ */
+.card {
+    background: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md), 0 0 20px rgba(59, 130, 246, 0.1);
+    transform: translateY(-4px);
+    border-color: var(--border-blue);
+}
+
+.card-header {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(6, 182, 212, 0.05) 100%);
+    border: none;
+    border-bottom: 2px solid var(--blue-primary);
+    padding: 1.2rem 1.5rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+}
+
+.card-header i {
+    color: var(--blue-secondary);
+    margin-right: 0.5rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Stats Card - Professional */
+.stats-card {
+    background: var(--card-dark);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.stats-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--blue-gradient);
+    transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-blue);
+    border-color: var(--border-blue);
+}
+
+.stats-card:hover::before {
+    width: 100%;
+    opacity: 0.05;
+}
+
+.stats-card.primary::before {
+    background: var(--blue-gradient);
+}
+
+.stats-card.success::before {
+    background: var(--success-gradient);
+}
+
+.stats-card.warning::before {
+    background: var(--warning-gradient);
+}
+
+.stats-card.danger::before {
+    background: var(--danger-gradient);
+}
+
+.stats-card .stats-icon {
+    font-size: 3rem;
+    color: var(--blue-secondary);
+    opacity: 0.2;
+    transition: all 0.3s ease;
+}
+
+.stats-card:hover .stats-icon {
+    opacity: 0.3;
+    transform: scale(1.1);
+}
+
+.stats-card .text-gradient {
+    background: var(--blue-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+.shadow-premium {
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* ================================
+   PAGE HEADER - Professional
+   ================================ */
+.page-header {
+    background: var(--card-dark);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--blue-primary);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.page-header h1 {
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.3px;
+}
+
+.page-header h1 i {
+    color: var(--blue-secondary);
+    margin-right: 0.6rem;
+}
+
+.page-header .text-gradient {
+    background: var(--blue-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* ================================
+   BUTTONS - Professional Blue
+   ================================ */
+.btn {
+    font-weight: 700;
+    padding: 0.65rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    font-size: 0.9rem;
+    text-transform: none;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.5s, height 0.5s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary {
+    background: var(--blue-gradient);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    color: white;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-success {
+    background: var(--success-gradient);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    color: white;
+}
+
+.btn-success:hover {
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-warning {
+    background: var(--warning-gradient);
+    color: white;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.btn-warning:hover {
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-danger {
+    background: var(--danger-gradient);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    color: white;
+}
+
+.btn-danger:hover {
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-info {
+    background: var(--info-gradient);
+    box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    color: white;
+}
+
+.btn-info:hover {
+    box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--dark-gradient);
+    box-shadow: var(--shadow-sm);
+    color: white;
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    color: white;
+}
+
+.btn-sm {
+    padding: 0.4rem 1rem;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 0.85rem 2rem;
+    font-size: 1rem;
+}
+
+/* ================================
+   TABLES - Professional Blue (FIXED)
+   ================================ */
+.table-responsive {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    background: var(--card-dark) !important;
+}
+
+.table {
+    margin-bottom: 0;
+    color: var(--text-primary) !important;
+    background: transparent !important;
+}
+
+.table thead th {
+    background: var(--blue-gradient) !important;
+    color: white !important;
+    font-weight: 700;
+    padding: 1rem;
+    border: none;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.table tbody {
+    background: var(--card-dark) !important;
+}
+
+.table tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--card-dark) !important;
+}
+
+.table tbody tr:hover {
+    background: rgba(59, 130, 246, 0.08) !important;
+    transform: scale(1.005);
+}
+
+.table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    color: var(--text-primary) !important;
+    font-weight: 500;
+    background: transparent !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Table striped dark theme */
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(59, 130, 246, 0.03) !important;
+}
+
+.table-striped tbody tr:nth-of-type(even) {
+    background-color: var(--card-dark) !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd):hover,
+.table-striped tbody tr:nth-of-type(even):hover {
+    background-color: rgba(59, 130, 246, 0.08) !important;
+}
+
+/* Table bordered dark theme */
+.table-bordered {
+    border-color: var(--border-color) !important;
+}
+
+.table-bordered td,
+.table-bordered th {
+    border-color: var(--border-color) !important;
+}
+
+/* Table hover dark theme */
+.table-hover tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.08) !important;
+    color: var(--text-primary) !important;
+}
+
+.table-hover tbody tr:hover td {
+    color: var(--text-primary) !important;
+}
+
+/* Fix untuk DataTables */
+table.dataTable {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+}
+
+table.dataTable tbody tr {
+    background: var(--card-dark) !important;
+}
+
+table.dataTable tbody td {
+    color: var(--text-primary) !important;
+    background: transparent !important;
+}
+
+table.dataTable.table-striped tbody tr.odd {
+    background: rgba(59, 130, 246, 0.03) !important;
+}
+
+table.dataTable.table-striped tbody tr.even {
+    background: var(--card-dark) !important;
+}
+
+/* Force override untuk semua tabel */
+table {
+    background: transparent !important;
+}
+
+tbody {
+    background: var(--card-dark) !important;
+}
+
+td {
+    color: var(--text-primary) !important;
+}
+
+/* ================================
+   FORMS - Professional Blue
+   ================================ */
+.form-label {
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    background: var(--secondary-dark);
+    color: var(--text-primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--blue-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    transform: translateY(-1px);
+    background: var(--secondary-dark);
+    color: var(--text-primary);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%233b82f6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+}
+
+/* ================================
+   BADGES - Professional
+   ================================ */
+.badge {
+    padding: 0.5em 1em;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+}
+
+.bg-success {
+    background: var(--success-gradient) !important;
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+}
+
+.bg-warning {
+    background: var(--warning-gradient) !important;
+    color: white !important;
+    box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+}
+
+.bg-danger {
+    background: var(--danger-gradient) !important;
+    box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+}
+
+.bg-primary {
+    background: var(--blue-gradient) !important;
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.bg-info {
+    background: var(--info-gradient) !important;
+    box-shadow: 0 2px 6px rgba(6, 182, 212, 0.3);
+}
+
+.bg-pink {
+    background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%) !important;
+    color: white !important;
+    box-shadow: 0 2px 6px rgba(236, 72, 153, 0.3);
+}
+
+/* ================================
+   ALERTS - Professional
+   ================================ */
+.alert {
+    border: none;
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    border-left: 4px solid;
+    background: var(--card-dark);
+}
+
+.alert-success {
+    border-left-color: var(--success-color);
+    color: #6ee7b7;
+}
+
+.alert-danger {
+    border-left-color: var(--danger-color);
+    color: #fca5a5;
+}
+
+.alert-warning {
+    border-left-color: var(--warning-color);
+    color: #fcd34d;
+}
+
+.alert-info {
+    border-left-color: var(--info-color);
+    color: #67e8f9;
+}
+
+/* ================================
+   LOGIN PAGE - Professional Blue
+   ================================ */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--darker);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+    animation: pulse 8s ease-in-out infinite;
+}
+
+.login-container::after {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
+    animation: pulse 10s ease-in-out infinite reverse;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: scale(1); 
+        opacity: 0.4; 
+    }
+    50% { 
+        transform: scale(1.1); 
+        opacity: 0.7; 
+    }
+}
+
+.login-card {
+    background: var(--card-dark);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl), 0 0 40px rgba(59, 130, 246, 0.2);
+    border: 1px solid var(--border-blue);
+    position: relative;
+    z-index: 10;
+}
+
+.login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--blue-gradient);
+    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+}
+
+.login-card .card-body {
+    padding: 3rem;
+}
+
+.login-card h3 {
+    background: var(--blue-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+/* ================================
+   BREADCRUMB
+   ================================ */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin: 0.6rem 0 0 0;
+}
+
+.breadcrumb-item {
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.breadcrumb-item a {
+    color: var(--blue-secondary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+    color: var(--blue-light);
+}
+
+.breadcrumb-item.active {
+    color: var(--text-secondary);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: var(--text-muted);
+}
+
+/* ================================
+   FOOTER
+   ================================ */
+footer {
+    background: var(--card-dark);
+    border-top: 1px solid var(--border-color);
+    margin-top: 3rem;
+    color: var(--text-secondary);
+}
+
+/* ================================
+   PROGRESS BARS
+   ================================ */
+.progress {
+    height: 24px;
+    border-radius: var(--radius-lg);
+    background: var(--secondary-dark);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+}
+
+.progress-bar {
+    background: var(--blue-gradient);
+    border-radius: var(--radius-lg);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.6s ease;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.bg-danger .progress-bar {
+    background: var(--danger-gradient);
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+/* ================================
+   SCROLLBAR
+   ================================ */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--secondary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--blue-gradient);
+    border-radius: 10px;
+    border: 2px solid var(--secondary-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--cyan-gradient);
+}
+
+/* ================================
+   ANIMATIONS
+   ================================ */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.card,
+.stats-card,
+.page-header {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ================================
+   LIST GROUP
+   ================================ */
+.list-group-item {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md) !important;
+    margin-bottom: 0.4rem;
+    transition: all 0.3s ease;
+    background: var(--card-dark);
+    color: var(--text-primary);
+}
+
+.list-group-item:hover {
+    background: rgba(59, 130, 246, 0.08);
+    transform: translateX(4px);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--border-blue);
+}
+
+/* ================================
+   RESPONSIVE
+   ================================ */
+@media (max-width: 768px) {
+    .page-header {
+        padding: 1.3rem;
+    }
+    
+    .page-header h1 {
+        font-size: 1.4rem;
+    }
+    
+    .stats-card {
+        margin-bottom: 1rem;
+    }
+    
+    .card-body {
+        padding: 1.2rem;
+    }
+    
+    .btn {
+        padding: 0.55rem 1.2rem;
+        font-size: 0.85rem;
+    }
+    
+    .login-card .card-body {
+        padding: 2rem;
+    }
+}
+
+/* ================================
+   PRINT STYLES
+   ================================ */
+@media print {
+    body {
+        background: white !important;
+        color: #000 !important;
+    }
+    
+    body::before {
+        display: none;
+    }
+    
+    .navbar,
+    .btn,
+    .no-print,
+    footer {
+        display: none !important;
+    }
+    
+    .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        background: white !important;
+    }
+    
+    .card-header {
+        background: #f5f5f5 !important;
+        color: #000 !important;
+    }
+    
+    .table thead th {
+        background: #1e40af !important;
+        color: white !important;
+    }
+}
+
+/* ================================
+   UTILITIES
+   ================================ */
+.text-gradient {
+    background: var(--blue-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.text-blue {
+    color: var(--blue-secondary) !important;
+}
+
+.bg-dark-card {
+    background: var(--card-dark) !important;
+}
+
+.border-blue {
+    border-color: var(--border-blue) !important;
+}
+
+.glow-blue {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+}
+
+/* ================================
+   TEXT OVERRIDES
+   ================================ */
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+small.text-muted {
+    color: var(--text-muted) !important;
+}
+
+p {
+    color: var(--text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+}
+
+/* ================================
+   ADDITIONAL COMPONENTS
+   ================================ */
+.img-thumbnail {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+}
+
+.btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+.btn-close:hover {
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-blue);
+    color: var(--text-primary);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--border-color);
+}
+
+.modal-title {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    color: var(--text-primary);
+}
+
+.pagination .page-link {
+    background-color: var(--card-dark);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--secondary-dark);
+    border-color: var(--blue-primary);
+    color: var(--blue-light);
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--blue-gradient);
+    border-color: var(--blue-primary);
+    color: white;
+}
+
+.pagination .page-item.disabled .page-link {
+    background-color: var(--secondary-dark);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    color: var(--text-primary);
+}
+
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    background-color: var(--secondary-dark) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+}
+
+.dataTables_wrapper .dataTables_filter input:focus,
+.dataTables_wrapper .dataTables_length select:focus {
+    border-color: var(--blue-primary);
+    outline: none;
+}
+
+/* Fix untuk dropdown select overflow */
+.dataTables_length select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%233b82f6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.5rem center !important;
+    background-size: 16px 12px !important;
+    padding-right: 2rem !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+}
+
+/* Option select dark theme */
+.dataTables_length select option {
+    background-color: var(--card-dark) !important;
+    color: var(--text-primary) !important;
+    padding: 0.5rem !important;
+}
+
+/* Fix untuk form-select DataTables */
+.dataTables_wrapper select.form-select,
+.dataTables_wrapper select {
+    background-color: var(--secondary-dark) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%233b82f6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.5rem center !important;
+    background-size: 16px 12px !important;
+    padding-right: 2rem !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--text-primary) !important;
+    background: var(--card-dark);
+    border: 1px solid var(--border-color);
+    padding: 0.4rem 0.8rem !important;
+    margin: 0 0.2rem;
+    border-radius: var(--radius-sm);
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: rgba(59, 130, 246, 0.1) !important;
+    border-color: var(--blue-primary) !important;
+    color: var(--blue-light) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--blue-gradient) !important;
+    border-color: var(--blue-primary) !important;
+    color: white !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Fix untuk konten yang tidak terbaca */
+.bg-light {
+    background-color: var(--card-dark) !important;
+}
+
+.text-dark {
+    color: var(--text-primary) !important;
+}
+
+.bg-white {
+    background-color: var(--card-dark) !important;
+}
+
+/* Fix untuk border */
+.border {
+    border-color: var(--border-color) !important;
+}
+
+.border-top {
+    border-top-color: var(--border-color) !important;
+}
+
+.border-bottom {
+    border-bottom-color: var(--border-color) !important;
+}
+
+.border-start {
+    border-left-color: var(--border-color) !important;
+}
+
+.border-end {
+    border-right-color: var(--border-color) !important;
+}.active .page-link {
+    background: var(--blue-gradient);
+    border-color: var(--blue-primary);
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    color: var(--text-primary);
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--text-primary) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: var(--blue-primary);
+    color: var(--blue-light) !important;
+}
+
+/* FIX DROPDOWN - JANGAN HAPUS! */
+.navbar {
+    z-index: 1040 !important;
+}
+
+.dropdown-menu {
+    z-index: 10000 !important;
+    position: absolute !important;
+}
+
+.dropdown-menu.show {
+    z-index: 10000 !important;
+}
+
+.navbar .dropdown-menu {
+    z-index: 10000 !important;
+}
+
+.navbar .dropdown {
+    z-index: 1050 !important;
+}
+
+.page-header {
+    z-index: 1 !important;
+}
+
+.card {
+    z-index: 1 !important;
+}
+
+.container-fluid {
+    z-index: 1 !important;
+}
+/* End of CSS - COMPLETE VERSION */
